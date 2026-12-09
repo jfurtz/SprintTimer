@@ -408,20 +408,20 @@ function vWheel(){
 function wSpin(){
  if(W.spin)return;const L=wSet();if(!L.length)return;
  const n=L.length,a=360/n,w=Math.floor(wRand()*n),centre=(w+.5)*a+(wRand()-.5)*a*.7;
- W.pick=L[w];W.res=null;W.spin=true;render();
+ const from=W.rot;W.pick=L[w];W.res=null;W.spin=true;render();
  const el=$("#wsvg");if(!el){W.spin=false;return}
  const red=matchMedia("(prefers-reduced-motion:reduce)").matches,d=red?.8:9.5;
  const target=Math.ceil(W.rot/360)*360+360*(8+Math.floor(wRand()*3))+(360-centre);
- W.rot=target;el.style.setProperty("--wd",d+"s");el.classList.add("sp");void el.offsetWidth;el.style.transform=`rotate(${target}deg)`;
+ W.rot=target;el.style.transform=`rotate(${target}deg)`;const an=el.animate([{transform:`rotate(${from}deg)`},{transform:`rotate(${target}deg)`}],{duration:d*1000,easing:"cubic-bezier(.12,.6,.08,1)"});an.onfinish=wDone;
  const b=$("#wgo");if(b)b.disabled=true;
- clearTimeout(W.t);W.t=setTimeout(wDone,d*1000+300);el.addEventListener("transitionend",wDone,{once:true});if(!red)wTick(el,n)}
+ clearTimeout(W.t);W.t=setTimeout(wDone,d*1000+300);if(!red)wTick(el,n)}
 function wTick(el,n){const p=$(".wp"),h=$("#wgo");if(h)h.classList.add("spn");let last=-1;const a=360/n;
  (function f(){if(!W.spin||!document.body.contains(el))return;const m=getComputedStyle(el).transform;let r=0;if(m&&m!=="none"){const v=m.match(/matrix\(([^)]+)\)/);if(v){const q=v[1].split(",");r=Math.atan2(+q[1],+q[0])*180/Math.PI}}
   const k=Math.floor((((-r)%360)+360)%360/a);if(last>=0&&k!==last&&p&&p.animate)p.animate([{transform:"translateX(-50%) rotate(0)"},{transform:"translateX(-50%) rotate(-24deg)"},{transform:"translateX(-50%) rotate(0)"}],{duration:110});last=k;requestAnimationFrame(f)})()}
 function wConf(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#f2c94c","#0B6BCB","#D92D20","#2E7D32","#9b59b6","#ff8a65"],box=document.createElement("div");box.className="cf";document.body.appendChild(box);
  for(let i=0;i<70;i++){const e=document.createElement("i"),x=30+wRand()*40,dx=(wRand()-.5)*70,dy=60+wRand()*35;e.style.cssText=`left:${x}vw;top:38vh;background:${c[i%c.length]}`;box.appendChild(e);
-  e.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${dx}vw,${-20+wRand()*10}vh) rotate(${wRand()*360}deg)`,opacity:1,offset:.35},{transform:`translate(${dx*1.2}vw,${dy}vh) rotate(${wRand()*900}deg)`,opacity:0}],{duration:1800+wRand()*1200,easing:"cubic-bezier(.2,.6,.4,1)"})}
- setTimeout(()=>box.remove(),3200)}
+  e.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${dx}vw,${-20+wRand()*10}vh) rotate(${wRand()*360}deg)`,opacity:1,offset:.35},{transform:`translate(${dx*1.2}vw,${dy}vh) rotate(${wRand()*900}deg)`,opacity:0}],{duration:1800+wRand()*1200,easing:"cubic-bezier(.2,.6,.4,1)",fill:"forwards"})}
+ setTimeout(()=>box.remove(),3400)}
 function wDone(){if(!W.spin)return;clearTimeout(W.t);W.spin=false;W.res=W.pick;if(S.view==="wheel"){render();wConf()}}
 function wStart(){if(W.res)start(W.res.id,W.res.title)}
 function wSkip(){if(!W.res)return;const w=wS();w.skip.push(W.res.id);W.res=null;save();render()}
