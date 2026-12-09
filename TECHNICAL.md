@@ -178,3 +178,13 @@ Notes belong to a task (`itemId`) or sit in the Inbox (no `itemId`). Fields: `id
 ## Compact (mini) mode
 - `MINI()` is true when the window is at most 560px wide or 340px high. `render()` then adds class `mini` to `<body>` and always renders the Timer page in a reduced form: Timer / Add time tabs, the timer bar (large clock on top), the quick-start chips and today's total. Sidebar, top bar, tiles, history, notes and the running-timer bar are hidden.
 - A `resize` listener re-renders only when the mode flips, so text being typed is not lost while the window is dragged. `S.view` is not changed, so widening the window returns to the page you were on.
+
+## Task wheel
+- View `wheel` (feature flag `wheel`, default on), function `vWheel()`; code block between `/*WHEEL-BEGIN*/` and `/*WHEEL-END*/`.
+- Settings in `S.wheel = {inc:[0,1], skip:[], hideOver:0}`: included status groups (0 New, 1 Active, 2 Closed), task ids taken off the wheel, hide over-budget tasks.
+- `wCand()` returns items where `canLog(i)` (Task/Bug), in the selected sprint and scope, matching status filter, not skipped, and (optionally) not over estimate (`used(i) >= est*60`).
+- The wheel shows at most `WMAX = 14` segments (random sample; "Draw another 14" resamples). `wSvg()` draws SVG segments with `WPAL` colours; labels are flipped on the left half to stay readable.
+- `wSpin()` picks the winner first, uniformly, with `crypto.getRandomValues` (`wRand()`), then computes a rotation (5-7 full turns plus an offset with jitter inside the winning segment) so the top pointer lands on it. CSS transition 5.2 s (0.8 s with `prefers-reduced-motion`). `wDone()` shows the result card.
+- `wStart()` calls `start(id, title)`; `wSkip()` adds to `S.wheel.skip`; `wBack()` clears it.
+- Command palette: "Wheel" (go to view) and "Spin the task wheel" (goes to view and spins).
+- Compact mode hides the view like all non-timer views.

@@ -81,8 +81,18 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--bd);border-radius:6px;pad
 .ntk{font-weight:600;font-size:13px;margin:12px 0 2px}
 .att{margin:0 0 8px 24px}.att .pk{min-width:0}.att .pk input{font-size:12px;padding:4px 8px}
 nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
-.scope{max-width:280px;height:40px;border-radius:10px}.spsel{max-width:200px;font-weight:600}.mini nav,.mini #top{display:none!important}.mini main{padding:10px;max-width:none}.mini .bar{margin-bottom:10px}.mini .bar input.d{flex-basis:100%}.mini .bar select{max-width:none;flex:1}.mini .clock{font-size:34px;flex:1 0 100%;order:-1;min-width:0;text-align:center}.mini .bar button{flex:1}.mini .seg{margin-bottom:8px}.pjsel{max-width:220px;font-weight:600;border-color:var(--ac)}.pjl{display:inline-flex;align-items:center;height:40px;padding:0 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);font-weight:600;max-width:220px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.scope.all{border-color:#E0A800}.seg{display:inline-flex;background:var(--bd);border-radius:10px;padding:3px;margin:0 0 10px;gap:2px}.seg button{border:0;background:transparent;padding:7px 18px;border-radius:8px;font-weight:600;cursor:pointer;color:var(--mu)}.seg button.on{background:var(--ac);color:#fff}.seg button:disabled{opacity:.45;cursor:not-allowed}</style></head><body>
-<nav aria-label="Main"><div class="logo" title="Sprint Time Tracker"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></div><a data-v="track" title="Time tracker"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/></svg>Timer</a><a data-v="week" title="Week timesheet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Week</a><a data-v="sprints" title="Sprints"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Sprints</a><a data-v="board" title="Board"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg>Board</a><a data-v="report" title="Reports"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a><span class="sp"></span><a data-v="settings" title="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a><button class="ic" id="th" onclick="theme()"></button></nav>
+.scope{max-width:280px;height:40px;border-radius:10px}.spsel{max-width:200px;font-weight:600}.mini nav,.mini #top{display:none!important}.mini main{padding:10px;max-width:none}.mini .bar{margin-bottom:10px}.mini .bar input.d{flex-basis:100%}.mini .bar select{max-width:none;flex:1}.mini .clock{font-size:34px;flex:1 0 100%;order:-1;min-width:0;text-align:center}.mini .bar button{flex:1}.mini .seg{margin-bottom:8px}.pjsel{max-width:220px;font-weight:600;border-color:var(--ac)}.pjl{display:inline-flex;align-items:center;height:40px;padding:0 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);font-weight:600;max-width:220px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.scope.all{border-color:#E0A800}.seg{display:inline-flex;background:var(--bd);border-radius:10px;padding:3px;margin:0 0 10px;gap:2px}.seg button{border:0;background:transparent;padding:7px 18px;border-radius:8px;font-weight:600;cursor:pointer;color:var(--mu)}.seg button.on{background:var(--ac);color:#fff}.seg button:disabled{opacity:.45;cursor:not-allowed}.wl{display:grid;grid-template-columns:minmax(280px,460px) 1fr;gap:28px;align-items:start}
+.wh{position:relative;width:100%;max-width:440px;aspect-ratio:1;margin:14px auto 0}
+.wh svg{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 10px 30px rgba(20,23,31,.22)}
+.wh svg.sp{transition:transform var(--wd,5s) cubic-bezier(.17,.67,.12,1)}
+.wp{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid var(--rd);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));z-index:2}
+.wb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:19%;aspect-ratio:1;border-radius:50%;border:0;background:var(--ac);color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;box-shadow:0 2px 8px rgba(0,0,0,.3);padding:0}
+.wb:hover:not(:disabled){background:var(--ac2)}.wb:disabled{opacity:.6;cursor:default}
+.wc{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.wr.win{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+@media(max-width:800px){.wl{grid-template-columns:1fr}}
+</style></head><body>
+<nav aria-label="Main"><div class="logo" title="Sprint Time Tracker"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></div><a data-v="track" title="Time tracker"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/></svg>Timer</a><a data-v="week" title="Week timesheet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Week</a><a data-v="sprints" title="Sprints"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Sprints</a><a data-v="board" title="Board"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg>Board</a><a data-v="wheel" title="Task wheel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7"/></svg>Wheel</a><a data-v="report" title="Reports"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a><span class="sp"></span><a data-v="settings" title="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a><button class="ic" id="th" onclick="theme()"></button></nav>
 <main><div id="top"></div><div id="app"></div></main>
 <script>
 const $=s=>document.querySelector(s);
@@ -128,10 +138,11 @@ function pause(){const r=S.run;if(!r)return;if(r.paused){r.start=Date.now();r.pa
 function start(itemId,desc){if(itemId&&!okOther(itemId))return;if(!itemId||!item(itemId)||!canLog(item(itemId)))return note("Pick a task before starting the timer.");if(S.run){stop();if(S.run)return}S.run={itemId:itemId||"",desc:desc||(item(itemId)?.title||""),start:Date.now(),t0:Date.now(),acc:0,paused:false};save();render();activate(itemId)}
 function stop(){if(!S.run)return;if(!S.run.itemId||!item(S.run.itemId))return note("Pick a task before stopping, so the time is logged on it.");const sid=S.run.itemId;add(S.run.itemId,S.run.desc,dayKey(S.run.t0||S.run.start),Math.max(1,Math.round(elapsed()/6e4)));S.run=null;setTimeout(()=>sync(true,sid),0);save();render()}
 /*FEAT-BEGIN*/
-const FD={board:1,reports:1,week:1,notes:1,runbar:1,autoActive:1,overBudget:1,pins:1,palette:1,hoverActions:1,longTimer:1,backdate:0,reminder:0},F=k=>(S.feat&&k in S.feat)?!!S.feat[k]:!!FD[k];
+const FD={board:1,wheel:1,reports:1,week:1,notes:1,runbar:1,autoActive:1,overBudget:1,pins:1,palette:1,hoverActions:1,longTimer:1,backdate:0,reminder:0},F=k=>(S.feat&&k in S.feat)?!!S.feat[k]:!!FD[k];
 const FL=[
 ["board","Board","Kanban board with New / Active / Closed columns. Drag a card to change its status in DevOps."],
 ["week","Week view","Timesheet grid with tasks in rows and days in columns. Type time straight into a day (1:30, 90m or 1.5h)."],
+["wheel","Task wheel","Spin a wheel to get a random task from the current sprint, then start the timer in one click."],
 ["reports","Reports and calendar","Reports for a sprint, week, month or custom period, grouped by task, person, user story or day. Calendar and CSV export."],
 ["notes","Notes","Quick-note inbox and notes on tasks (with a done checkbox) on Sprints, Timer and Board."],
 ["runbar","Running-timer bar","Red bar on every page while a timer is running, with pause and stop."],
@@ -286,7 +297,7 @@ function palOpen(){if(!F("palette"))return;pal={q:"",i:0,mode:"list",tid:null};p
 function palClose(){pal=null;const e=$("#pal");if(e)e.remove()}
 function palActs(){const A=[],go=(n,v,ok)=>{if(ok!==false)A.push({n:"Go to "+n,run:()=>{S.view=v;save();render()}})};
  if(S.run){A.push({n:S.run.paused?"Resume timer":"Pause timer",run:pause});A.push({n:"Stop timer",run:stop})}
- go("Timer","track");go("Week","week",F("week"));go("Sprints","sprints");go("Board","board",F("board"));go("Reports","report",F("reports"));go("Settings","settings");
+ go("Timer","track");go("Week","week",F("week"));go("Sprints","sprints");go("Board","board",F("board"));go("Wheel","wheel",F("wheel"));if(F("wheel"))A.push({n:"Spin the task wheel",run:()=>{S.view="wheel";save();render();setTimeout(wSpin,150)}});go("Reports","report",F("reports"));go("Settings","settings");
  A.push({n:"New note…",note:1});A.push({n:"Change theme (auto / dark / light)",run:theme});A.push({n:"Export backup",run:exportData});if(azOn())A.push({n:"Sync to DevOps now",run:()=>sync()});return A}
 function palList(){const w=pal.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
  if(pal.mode==="task"){const i=item(pal.tid),o=[{k:"a",n:"Start timer",run:()=>start(i.id)},{k:"a",n:"Add time…",add:1},{k:"a",n:"Add note\u2026",note:1},{k:"a",n:isPin(i.id)?"Unpin from the Timer page":"Pin to the Timer page",run:()=>togPin(i.id)}];
@@ -322,11 +333,11 @@ let _mini=MINI();window.addEventListener("resize",()=>{const m=MINI();if(m!==_mi
 function render(){
  document.body.classList.toggle("mini",MINI());
  if(S.view==="conn")S.view="settings";
- if((S.view==="board"&&!F("board"))||(S.view==="report"&&!F("reports"))||(S.view==="week"&&!F("week")))S.view="track";
- document.querySelectorAll("nav a").forEach(a=>{const f={board:"board",report:"reports",week:"week"}[a.dataset.v];a.style.display=f&&!F(f)?"none":"";a.classList.toggle("on",a.dataset.v==S.view)});
+ if((S.view==="board"&&!F("board"))||(S.view==="report"&&!F("reports"))||(S.view==="week"&&!F("week"))||(S.view==="wheel"&&!F("wheel")))S.view="track";
+ document.querySelectorAll("nav a").forEach(a=>{const f={board:"board",report:"reports",week:"week",wheel:"wheel"}[a.dataset.v];a.style.display=f&&!F(f)?"none":"";a.classList.toggle("on",a.dataset.v==S.view)});
  document.body.classList.toggle("hv",F("hoverActions"));
  const tp=$("#top");if(tp)tp.innerHTML=topbar();
- $("#app").innerHTML=runBar()+syncBar()+({track:vTrack,week:vWeek,sprints:vSprints,board:vBoard,report:vReport,conn:vSettings,settings:vSettings})[MINI()?"track":S.view]()+modal()+fixModal();liveUI();
+ $("#app").innerHTML=runBar()+syncBar()+({track:vTrack,week:vWeek,sprints:vSprints,board:vBoard,wheel:vWheel,report:vReport,conn:vSettings,settings:vSettings})[MINI()?"track":S.view]()+modal()+fixModal();liveUI();
 }
 /*FEAT-END*/
 function vTrack(){
@@ -345,6 +356,57 @@ function tmode(m){const o=S.manual?["md","mi"]:["desc","sel"],d=$("#"+o[0]),t=$(
 function addManual(){const m=(+$("#mh").value||0)*60+(+$("#mm").value||0);if(m<=0)return;const id=pickId("mi");if(!id)return note("Pick a task for the log.");if(!okOther(id))return;add(id,$("#md").value||(item(id)?.title||""),$("#mdt").value,m);save();render();activate(id);sync(true,id)}
 function setMin(id,v){const e=S.entries.find(x=>x.id==id);if(e){e.min=Math.max(0,Math.round(+v||0));save();render()}}
 function del(id){const x=S.entries.find(e=>e.id==id);S.entries=S.entries.filter(e=>e.id!=id);save();render();if(x&&x.itemId)sync(true,x.itemId)}
+/*WHEEL-BEGIN*/
+const W={rot:0,spin:false,res:null,pick:null,key:"",sample:[],t:0};
+const WMAX=14,WPAL=["#0B6BCB","#0E7C86","#2E7D32","#6B46E5","#C2410C","#B4236A","#8A6D00","#475569","#0F766E","#9333EA"];
+const wS=()=>(S.wheel=S.wheel||{inc:[0,1],skip:[],hideOver:0});
+const wRand=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
+function wCand(){const w=wS();return S.items.filter(i=>canLog(i)&&i.sprint==S.sprint&&(scopeAll()||scopeOk(i))&&w.inc.includes(grp(i))&&!w.skip.some(x=>String(x)===String(i.id))&&!(w.hideOver&&i.est&&used(i)>=i.est*60))}
+function wSet(){const c=wCand(),key=c.map(i=>i.id).join(",");if(key!==W.key){W.key=key;if(c.length>WMAX){const r=c.map(i=>[wRand(),i]).sort((p,q)=>p[0]-q[0]).slice(0,WMAX).map(p=>p[1]);W.sample=r.sort((p,q)=>c.indexOf(p)-c.indexOf(q))}else W.sample=c.slice()}return W.sample}
+function wSvg(L){
+ const n=L.length,a=360/n,R=190,pt=(d,r)=>{const t=(d-90)*Math.PI/180;return[(200+r*Math.cos(t)).toFixed(2),(200+r*Math.sin(t)).toFixed(2)]};
+ const fs=n<=6?15:n<=10?13:11,mx=n<=6?26:n<=10?22:18,wi=W.res?L.findIndex(i=>i.id==W.res.id):-1;
+ let g=n===1?`<circle cx="200" cy="200" r="${R}" fill="${WPAL[0]}"/>`:"";
+ L.forEach((i,k)=>{
+  const col=WPAL[(k+(n>1&&k===n-1&&k%WPAL.length===0?3:0))%WPAL.length],dim=wi>=0&&k!==wi?' opacity=".45"':"";
+  if(n>1){const[x1,y1]=pt(k*a,R),[x2,y2]=pt((k+1)*a,R);g+=`<path data-k="${k}" d="M200 200L${x1} ${y1}A${R} ${R} 0 ${a>180?1:0} 1 ${x2} ${y2}Z" fill="${col}" stroke="var(--card)" stroke-width="${k===wi?5:2}"${dim}/>`}
+  const mid=n===1?90:(k+.5)*a,lab="#"+i.id+" "+i.title,t=lab.length>mx?lab.slice(0,mx-1).trimEnd()+"…":lab;
+  const fl=mid>180;g+=`<text transform="rotate(${(fl?mid+90:mid-90).toFixed(2)} 200 200)" x="${fl?200-(R-14):200+R-14}" y="200" text-anchor="${fl?"start":"end"}" dominant-baseline="central" fill="#fff" font-size="${fs}" font-weight="600"${dim}>${esc(t)}</text>`});
+ return`<svg id="wsvg" viewBox="0 0 400 400" role="img" aria-label="Wheel with ${n} tasks" style="transform:rotate(${W.rot}deg)">${g}<circle cx="200" cy="200" r="${R}" fill="none" stroke="var(--card)" stroke-width="4"/><circle cx="200" cy="200" r="40" fill="var(--card)"/></svg>`}
+function wResult(){
+ const i=W.res;if(!i)return`<div class="card mu wr">${W.spin?"Spinning…":"Spin the wheel to pick your next task."}</div>`;
+ const u=used(i)/60,left=i.est?Math.max(0,i.est-u):null,p=par(i);
+ return`<div class="card wr win"><div class="mu" style="font-size:12px;margin-bottom:4px">Your next task</div><div style="font-size:20px;font-weight:700;line-height:1.25"><span class="tag">${esc(i.type)}</span>#${i.id} ${esc(i.title)}${lk(i)}</div>
+ <div class="mu" style="margin:8px 0 14px">${p?esc(p.title)+" · ":""}${esc(i.state)}${i.who?" · "+esc(i.who):""}<br>${u.toFixed(1)} h logged${i.est?" of "+i.est+" h · "+left.toFixed(1)+" h left":""}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" onclick="wStart()">▶ Start timer</button><button onclick="wSpin()">Spin again</button><button onclick="wSkip()" title="Take this task off the wheel">Not this one</button></div></div>`}
+function vWheel(){
+ const w=wS(),L=wSet(),all=wCand(),n=L.length;
+ const chk=(g,t)=>`<label class="wc"><input type="checkbox" ${w.inc.includes(g)?"checked":""} onchange="wInc(${g},this.checked)"> ${t}</label>`;
+ return`<h2>Task wheel</h2><div class="bar"><span class="mu"><b>${esc(S.sprint||"–")}</b> · <b>${all.length}</b> ${all.length==1?"task":"tasks"} on the wheel${all.length>n?` (showing ${n} at random)`:""}</span></div>
+ <div class="wl"><div><div class="wh">${n?`<div class="wp"></div>${wSvg(L)}<button class="wb" id="wgo" onclick="wSpin()" ${W.spin?"disabled":""} aria-label="Spin the wheel">SPIN</button>`:`<div class="card mu" style="margin:60px 0;text-align:center">No tasks to spin.<br>Pick another sprint or person in the top bar, or include more statuses below.</div>`}</div>
+ <div class="card" style="margin-top:14px"><div class="mu" style="margin-bottom:6px">Include tasks that are</div><div style="display:flex;gap:16px;flex-wrap:wrap">${chk(0,"New")}${chk(1,"Active")}${chk(2,"Closed")}</div>
+ <label class="wc" style="margin-top:8px"><input type="checkbox" ${w.hideOver?"checked":""} onchange="wOver(this.checked)"> Hide over-budget tasks</label>
+ <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">${all.length>WMAX?`<button onclick="wShuf()">Draw another ${WMAX}</button>`:""}${w.skip.length?`<span class="mu">${w.skip.length} taken off</span><button onclick="wBack()">Put back</button>`:""}</div></div></div>
+ <div>${wResult()}</div></div>`}
+function wSpin(){
+ if(W.spin)return;const L=wSet();if(!L.length)return;
+ const n=L.length,a=360/n,w=Math.floor(wRand()*n),centre=(w+.5)*a+(wRand()-.5)*a*.7;
+ W.pick=L[w];W.res=null;W.spin=true;render();
+ const el=$("#wsvg");if(!el){W.spin=false;return}
+ const red=matchMedia("(prefers-reduced-motion:reduce)").matches,d=red?.8:5.2;
+ const target=Math.ceil(W.rot/360)*360+360*(5+Math.floor(wRand()*3))+(360-centre);
+ W.rot=target;el.style.setProperty("--wd",d+"s");el.classList.add("sp");void el.offsetWidth;el.style.transform=`rotate(${target}deg)`;
+ const b=$("#wgo");if(b)b.disabled=true;
+ clearTimeout(W.t);W.t=setTimeout(wDone,d*1000+300);el.addEventListener("transitionend",wDone,{once:true})}
+function wDone(){if(!W.spin)return;clearTimeout(W.t);W.spin=false;W.res=W.pick;if(S.view==="wheel")render()}
+function wStart(){if(W.res)start(W.res.id,W.res.title)}
+function wSkip(){if(!W.res)return;const w=wS();w.skip.push(W.res.id);W.res=null;save();render()}
+function wInc(g,on){const w=wS();w.inc=w.inc.filter(x=>x!==g);if(on)w.inc.push(g);W.res=null;save();render()}
+function wOver(on){wS().hideOver=on?1:0;W.res=null;save();render()}
+function wBack(){wS().skip=[];save();render()}
+function wShuf(){W.key="";W.res=null;render()}
+/*WHEEL-END*/
+
 function vSprints(){
  const sp=sprints();if(!sp.includes(S.sprint))S.sprint=sp[0];
  const its=S.items.filter(i=>i.sprint==S.sprint&&(scopeAll()||(canLog(i)&&scopeOk(i))));

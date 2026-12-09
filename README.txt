@@ -25,3 +25,6 @@ WHERE THINGS ARE STORED
 - Time is written to DevOps automatically when you add a log, stop the timer, or edit/delete a log. The Sync button under Sprints pushes any other pending changes.
 Nothing leaves your computer except calls to dev.azure.com. To remove the PAT: Settings > DevOps connection, or delete the entry in Credential Manager / Keychain Access.
 See TECHNICAL.md for a technical description of the files and how everything works.
+
+TASK WHEEL
+Open "Wheel" in the menu (or Ctrl+K > "Spin the task wheel") to get a random task from the current sprint. Press SPIN, then "Start timer". Only Tasks and Bugs are on the wheel.
