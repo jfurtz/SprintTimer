@@ -402,9 +402,9 @@ function wTick(el,n){const p=$(".wp"),h=$("#wgo");if(h)h.classList.add("spn");le
  (function f(){if(!W.spin||!document.body.contains(el))return;const m=getComputedStyle(el).transform;let r=0;if(m&&m!=="none"){const v=m.match(/matrix\(([^)]+)\)/);if(v){const q=v[1].split(",");r=Math.atan2(+q[1],+q[0])*180/Math.PI}}
   const k=Math.floor((((-r)%360)+360)%360/a);if(last>=0&&k!==last&&p&&p.animate)p.animate([{transform:"translateX(-50%) rotate(0)"},{transform:"translateX(-50%) rotate(-24deg)"},{transform:"translateX(-50%) rotate(0)"}],{duration:110});last=k;requestAnimationFrame(f)})()}
 function wConf(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#f2c94c","#0B6BCB","#D92D20","#2E7D32","#9b59b6","#ff8a65"],box=document.createElement("div");box.className="cf";document.body.appendChild(box);
- for(let i=0;i<70;i++){const e=document.createElement("i"),x=30+wRand()*40,dx=(wRand()-.5)*70,dy=60+wRand()*35;e.style.cssText=`left:${x}vw;top:38vh;background:${c[i%c.length]}`;box.appendChild(e);
-  e.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${dx}vw,${-20+wRand()*10}vh) rotate(${wRand()*360}deg)`,opacity:1,offset:.35},{transform:`translate(${dx*1.2}vw,${dy}vh) rotate(${wRand()*900}deg)`,opacity:0}],{duration:1800+wRand()*1200,easing:"cubic-bezier(.2,.6,.4,1)",fill:"forwards"})}
- setTimeout(()=>box.remove(),3400)}
+ for(let i=0;i<90;i++){const e=document.createElement("i"),x=30+wRand()*40,dx=(wRand()-.5)*70,dy=60+wRand()*35;e.style.cssText=`left:${x}vw;top:38vh;background:${c[i%c.length]}`;box.appendChild(e);
+  e.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${dx}vw,${-20+wRand()*10}vh) rotate(${wRand()*360}deg)`,opacity:1,offset:.4},{transform:`translate(${dx*1.2}vw,${dy}vh) rotate(${wRand()*900}deg)`,opacity:0}],{duration:4200+wRand()*2200,easing:"cubic-bezier(.2,.6,.4,1)",fill:"forwards"})}
+ setTimeout(()=>box.remove(),6800)}
 function wDone(){if(!W.spin)return;clearTimeout(W.t);W.spin=false;W.res=W.pick;if(S.view==="wheel"){render();wConf()}}
 function wStart(){if(W.res)start(W.res.id,W.res.title)}
 function wSkip(){if(!W.res)return;const w=wS();w.skip.push(W.res.id);W.res=null;save();render()}
