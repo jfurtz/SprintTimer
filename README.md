@@ -2,7 +2,7 @@
 
 A time tracker built for **Azure DevOps sprints**. Log time on the Tasks and Bugs you actually work on, and SprintTimer writes it back to DevOps as *Completed Work* and *Remaining Work* — so your timesheet and your sprint board never drift apart.
 
-> **Branch `docker-multiuser`:** this branch adds a **multi-user server** that runs in Docker: Microsoft (Entra ID) sign-in, separate data per user, SQLite or PostgreSQL, and encrypted Azure DevOps tokens. See [docs/DOCKER.md](docs/DOCKER.md) and [docs/ENTRA-SETUP.md](docs/ENTRA-SETUP.md). The single-user local version below still works as before.
+> **Branch `docker-multiuser`:** besides the single-user local app, this branch contains a **team version that runs in Docker**. Jump to [Team version (Docker)](#team-version-docker).
 
 ![Timer](docs/timer.png)
 
@@ -76,6 +76,33 @@ The PAT is stored in Windows Credential Manager or the macOS Keychain (`SprintTi
 
 Want to try it without DevOps? Open `demo/timetracker.html` in a browser. It has demo data with two sample projects ("Website relaunch" and "Mobile app") so you can try the project switcher; everything is stored in the browser only.
 
+## Team version (Docker)
+
+For a team, run SprintTimer as one container on a server. Everybody signs in with their **Microsoft work account**, keeps their own time data, and talks to Azure DevOps as themselves. **No Personal Access Tokens** are handed out or stored.
+
+| | Local version (`main`) | Team version (this branch) |
+|---|---|---|
+| Runs | On your own computer | In Docker on a server, behind HTTPS |
+| Users | One | Many, each with separate data |
+| Sign-in | None needed | Microsoft Entra ID (single tenant) |
+| DevOps access | Your PAT in Credential Manager / Keychain | Your own Microsoft account, tokens stored encrypted on the server |
+| Database | `data.json` file | SQLite (default) or PostgreSQL |
+| Admin | – | `/admin`: disable or delete users, disconnect DevOps, activity log |
+
+<img src="docs/multiuser-signin.png" alt="Sign-in page" width="420">
+
+<img src="docs/multiuser-account.png" alt="Account card in Settings" width="640">
+
+**Set it up in four steps**
+1. An Entra admin registers the app once: [docs/ENTRA-SETUP.md](docs/ENTRA-SETUP.md) (redirect address, client secret, Azure DevOps permission).
+2. `cp .env.example .env` and fill in `BASE_URL`, `ENTRA_TENANT_ID`, `ENTRA_CLIENT_ID`, `ENTRA_CLIENT_SECRET` and `TOKEN_KEY` (`openssl rand -base64 32`).
+3. `docker compose up -d --build`. Use `docker compose --profile postgres up -d` for the bundled PostgreSQL, or set `DB_URL` to your own database.
+4. Put a reverse proxy with HTTPS in front (nginx, Caddy, Traefik), set `TRUST_PROXY=1`, open `BASE_URL` and sign in. E-mail addresses in `ADMIN_EMAILS` get the admin page.
+
+Everything is explained in [docs/DOCKER.md](docs/DOCKER.md): database choice, what is stored and how it is protected, Docker secrets, backup and the tests (`cd server && npm test`, which uses a mock of Microsoft sign-in and Azure DevOps).
+
+**Status:** tested with SQLite and PostgreSQL 16 against mocks. It has not yet been tried against a real Entra tenant or built as a Docker image, so expect to adjust the first real sign-in. Run a single container per database.
+
 ## Files
 
 | File | Purpose |
@@ -86,6 +113,9 @@ Want to try it without DevOps? Open `demo/timetracker.html` in a browser. It has
 | `server.ps1` | Windows fallback server (PowerShell) when Node.js is not installed |
 | `index.html` | The whole app (vanilla JS, one file) |
 | `demo/timetracker.html` | Standalone demo without DevOps |
+| `server/` | Team version: Node server with Microsoft sign-in, database layer, encrypted tokens, tests |
+| `Dockerfile` (`server/Dockerfile`), `docker-compose.yml`, `.env.example` | Docker setup for the team version |
+| `docs/DOCKER.md`, `docs/ENTRA-SETUP.md` | Guides for the team version |
 | `TECHNICAL.md` | How it works in detail |
 
 ## Security and privacy
@@ -94,6 +124,8 @@ Want to try it without DevOps? Open `demo/timetracker.html` in a browser. It has
 - Your **Personal Access Token** is kept in Windows Credential Manager or the macOS Keychain, never in a file or in this repository. Use a PAT with the minimum scope (*Work Items – Read & Write*) and a short expiry.
 - Time entries are stored locally in your user folder (see above), not in this repository.
 - If a PAT is ever shared or committed by mistake, revoke it in Azure DevOps straight away.
+
+- **Team version:** the server holds each user's DevOps tokens encrypted (AES-256-GCM, key outside the database), never sends them to the browser, protects every call against forged requests, and the proxy only reaches your own DevOps organizations. See [docs/DOCKER.md](docs/DOCKER.md).
 
 ## Contributing
 
