@@ -1,0 +1,10 @@
+{
+  "name": "sprint-time-tracker-server",
+  "version": "1.0.0",
+  "description": "Multi-user Sprint Time Tracker: Microsoft (Entra ID) login, per-user data in SQLite or PostgreSQL, encrypted Azure DevOps tokens.",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node --disable-warning=ExperimentalWarning src/server.js", "test": "node --disable-warning=ExperimentalWarning test/run.js" },
+  "optionalDependencies": { "pg": "^8.13.0" }
+}

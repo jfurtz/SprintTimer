@@ -1,2 +1,5 @@
 *.pat
+*.secret
+.env
 data.json
+server/node_modules/

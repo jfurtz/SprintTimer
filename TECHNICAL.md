@@ -188,3 +188,23 @@ Notes belong to a task (`itemId`) or sit in the Inbox (no `itemId`). Fields: `id
 - `wStart()` calls `start(id, title)`; `wSkip()` adds to `S.wheel.skip`; `wBack()` clears it.
 - Command palette: "Wheel" (go to view) and "Spin the task wheel" (goes to view and spins).
 - Compact mode hides the view like all non-timer views.
+
+## Multi-user server (branch docker-multiuser)
+Folder `server/` (Node 22+, no runtime dependencies except the optional `pg` for PostgreSQL). The browser client is the same `index.html`; the server replaces `__TOKEN__` with a per-session CSRF token and `__MU__` with `1`, which turns on `MU` mode in the client (no PAT field, account card with Sign out / Admin, 401 with `X-Auth: login` sends the user to `/signin`).
+
+| File | Role |
+|---|---|
+| `src/config.js` | Reads environment variables (and `NAME_FILE` Docker secrets), validates `BASE_URL` (https required except localhost) |
+| `src/vault.js` | AES-256-GCM (`v1.<iv>.<tag>.<ciphertext>`, base64url), key `TOKEN_KEY` (32 bytes), user id as AAD so a value copied to another row does not decrypt |
+| `src/db.js` | SQLite (`node:sqlite`) or PostgreSQL (`pg`) behind `q/run/exec`, `?` placeholders, portable SQL, numbered migrations in `schema_version` |
+| `src/auth.js` | Entra OIDC: authorization code + PKCE (S256), ID token validation (RS256 via tenant JWKS, iss, aud, tid, exp/nbf, nonce), token and refresh calls |
+| `src/server.js` | Routes, sessions, CSRF, rate limiting, security headers, DevOps proxy, admin API and page |
+| `test/mock.js`, `test/run.js` | Mock of Entra + Azure DevOps and 60+ end-to-end checks |
+
+**Tables:** `users(id=oid, tenant, name, email, enabled, ...)`, `user_state(user_id, data JSON text)` (the client's state document, as with `data.json` locally), `credentials(user_id, refresh_enc, access_enc, access_exp)`, `sessions(id=sha256(cookie), user_id, csrf, expires_at)`, `audit`.
+
+**Flow:** `/login` sets an encrypted short-lived cookie (state, nonce, PKCE verifier) and redirects to Entra. `/auth/callback` checks state, exchanges the code, validates the ID token, applies `ALLOWED_USERS`, upserts the user, stores the encrypted tokens, creates a session (random 256-bit id, only the hash stored) and sets the cookie (`HttpOnly`, `SameSite=Lax`, `__Host-` prefix and `Secure` on https).
+
+**API** (all need the session cookie and `X-Token` = the session's CSRF token; non-GET also needs a matching `Origin`): `/api/me`, `/api/state` (GET/PUT, own row only, size limit `MAX_STATE_MB`), `/api/pat` (GET: has DevOps token; POST refused; DELETE: disconnect), `/api/logout`, `/api/az/<org>/...` (adds `Authorization: Bearer` with the user's access token, refreshes it when it has expired, one refresh at a time per user; the organization name is validated and `..` segments are refused; only GET/POST/PATCH; optional `ALLOWED_ORGS`), `/api/admin/*` (users, enable/disable, disconnect, delete, audit; only for `ADMIN_EMAILS`).
+
+**Limits:** run a single instance against one database (token refresh locking is in memory). State is one JSON document per user, so two browsers saving at once is last-write-wins, as in the local version. Tested with SQLite and PostgreSQL 16 against mocks; not yet against a real Entra tenant or a real Docker build (see docs/DOCKER.md).

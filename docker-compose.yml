@@ -1,0 +1,30 @@
+# Sprint Time Tracker - multi-user server.
+#   1. cp .env.example .env   and fill it in (see docs/DOCKER.md)
+#   2. docker compose up -d                       (SQLite, nothing else needed)
+#      docker compose --profile postgres up -d    (with the bundled PostgreSQL, also set DB_URL in .env)
+services:
+  app:
+    build: { context: ., dockerfile: server/Dockerfile }
+    image: sprint-time-tracker
+    restart: unless-stopped
+    env_file: .env
+    ports: ["127.0.0.1:${PORT:-8787}:8787"]   # put a reverse proxy with HTTPS in front (nginx, Caddy, Traefik)
+    volumes: ["data:/data"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  postgres:
+    profiles: ["postgres"]
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sprinttimer
+      POSTGRES_USER: sprinttimer
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+
+volumes:
+  data:
+  pgdata:
