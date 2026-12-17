@@ -124,7 +124,6 @@ Everything is explained in [docs/DOCKER.md](docs/DOCKER.md): database choice, wh
 - Your **Personal Access Token** is kept in Windows Credential Manager or the macOS Keychain, never in a file or in this repository. Use a PAT with the minimum scope (*Work Items – Read & Write*) and a short expiry.
 - Time entries are stored locally in your user folder (see above), not in this repository.
 - If a PAT is ever shared or committed by mistake, revoke it in Azure DevOps straight away.
-
 - **Team version:** the server holds each user's DevOps tokens encrypted (AES-256-GCM, key outside the database), never sends them to the browser, protects every call against forged requests, and the proxy only reaches your own DevOps organizations. See [docs/DOCKER.md](docs/DOCKER.md).
 
 ## Contributing
